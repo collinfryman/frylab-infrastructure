@@ -1,0 +1,10 @@
+# secrets and local artifacts
+*.env
+*.key
+*.pem
+*.pfx
+*.kdbx
+secrets/
+*.vhdx
+*.iso
+*.log

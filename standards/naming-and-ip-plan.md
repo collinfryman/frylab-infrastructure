@@ -1,0 +1,42 @@
+# Naming and IP plan
+
+Lab ranges are separate from the home network on purpose. Do not put home addresses in this repo.
+
+## Segments
+| Segment | Subnet | Gateway (OPNsense) | Purpose |
+|---|---|---|---|
+| Management | 10.10.10.0/24 | 10.10.10.1 | Ansible, monitoring, SIEM, ticketing |
+| Servers | 10.10.20.0/24 | 10.10.20.1 | Domain controllers, file server, CA |
+| Clients | 10.10.30.0/24 | 10.10.30.1 | Windows 11 test workstations |
+| DMZ | 10.10.40.0/24 | 10.10.40.1 | Exposed-service tests |
+
+## Address blocks (every /24)
+- .1 gateway
+- .2-.19 network and infrastructure
+- .20-.99 servers and static devices
+- .100-.199 DHCP pool (clients segment only)
+- Use reservations, not hand-typed static addresses, except for domain controllers and the firewall.
+
+## Hostnames
+Pattern: `<role><two-digit number>`, lowercase, no spaces.
+| Prefix | Role | Example |
+|---|---|---|
+| opn | Firewall | opn01 |
+| dc | Domain controller | dc01, dc02 |
+| fs | File server | fs01 |
+| ca | Certificate authority | ca01 |
+| mon | Monitoring | mon01 |
+| sec | SIEM (Wazuh) | sec01 |
+| ans | Ansible control node | ans01 |
+| tix | Ticketing (GLPI) | tix01 |
+| web | Web server | web01 |
+| cl | Windows client | cl01, cl02 |
+
+## Domain
+- Active Directory: `corp.frylab.internal`, NetBIOS `FRYLAB`
+- `.internal` is reserved for private use, so it will never collide with a public domain.
+
+## Accounts
+- Admin accounts are separate from daily accounts: `adm-<name>` for admin tasks.
+- No shared accounts. Service accounts are named `svc-<service>`.
+- Secrets live outside this repo.
