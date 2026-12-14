@@ -16,6 +16,7 @@ Lab ranges are separate from the home network on purpose. Do not put home addres
 - .20-.99 servers and static devices
 - .100-.199 DHCP pool (clients segment only)
 - Use reservations, not hand-typed static addresses, except for domain controllers and the firewall.
+- Exception: the admin PC's Management adapter (`vEthernet (Management)`) uses static `10.10.10.2/24` with no gateway, because no DHCP server exists on that segment yet. Revisit in Phase 2.
 
 ## Hostnames
 Pattern: `<role><two-digit number>`, lowercase, no spaces.

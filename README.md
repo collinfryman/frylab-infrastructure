@@ -8,13 +8,15 @@ Everything uses free or evaluation software.
 > This is a lab, not employment. Every claim here is backed by a runbook, change record or test log in this repo.
 
 ## Architecture
-_Diagram goes in `architecture/` once Phase 1 is done._
+![Phase 1 network](architecture/phase1-network-diagram.svg)
+
+Four zones (Management, Servers, Clients, DMZ) behind one OPNsense firewall. Phase 1 dashboard: `architecture/phase1-opnsense-dashboard.png`.
 
 ## Status
 | Phase | Topic | Status |
 |---|---|---|
 | 0 | Foundations | In progress |
-| 1 | Virtual datacenter and firewall | In progress |
+| 1 | Virtual datacenter and firewall | Complete (restore tested); monitoring check comes in Phase 6 |
 | 2 | Windows core (AD, DNS, DHCP, GPO, file server) | Not started |
 | 3 | Endpoints and patching | Not started |
 | 4 | Hybrid identity (Entra ID) | Not started |

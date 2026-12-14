@@ -42,3 +42,37 @@ Real companies do not run every device on one flat network. They split it into z
 - Start `opn01`, install OPNsense (UFS), eject the ISO.
 - Assign interfaces by MAC address, set IPs per the IP plan.
 - Verify WAN connectivity, then document in a runbook and change record.
+
+---
+
+## Update, same day: firewall online
+
+### What changed from the plan above
+- The Generation 2 VM entered a reboot loop after the OPNsense boot menu on this host. Troubleshooting (4 GB RAM, ISO checksum, one vCPU) did not isolate the cause. Rebuilt `opn01` as **Generation 1** with 1 vCPU and 4 GB RAM; it installed and booted normally.
+- The Management switch was changed from **Private** to **Internal** so the admin PC can reach the firewall. The host got a virtual adapter `vEthernet (Management)` at `10.10.10.2/24` with no default gateway.
+
+### Mistakes and lessons
+- Ejected the install ISO while the installer was still running, which broke the live system (`vm_fault: pager read error`). Fix: halt the VM first, eject, then boot.
+- Hard power-offs left the disk unclean and dropped the VM to single-user mode. Fix: `fsck -y /` then `exit`. Lesson: shut VMs down gracefully.
+- First interface assignment from OPNsense had WAN and LAN reversed. Corrected through console option 1 (WAN = hn0 on the Default Switch).
+- Windows 11 Hyper-V takes automatic checkpoints; disabled on `opn01`.
+
+### Result
+- All five interfaces up: WAN (DHCP from the Default Switch), LAN/Management 10.10.10.1, Servers 10.10.20.1, Clients 10.10.30.1, DMZ 10.10.40.1.
+- Web wizard completed (hostname `opn01.corp.frylab.internal`).
+- Ping to 1.1.1.1 from the firewall: 1 sent, 1 received, 0% loss.
+- Configuration backup downloaded and stored outside the repo.
+- Dashboard screenshot: `architecture/phase1-opnsense-dashboard.png`. Diagram: `architecture/phase1-network-diagram.svg`.
+
+### Documentation produced
+- `sops/SOP-001-build-opn01-firewall.md`
+- `runbooks/opn01-firewall.md`
+- `changes/CHG-001-phase1-firewall-and-segmentation.md`
+
+### Next
+- Restore test of the configuration backup (required before Phase 1 counts as done).
+- Phase 2: first Windows Server VM (`dc01`) on the Servers segment, then Active Directory, DNS and DHCP.
+
+### Restore test (2026-12-14, afternoon)
+Added a marker alias `TEST_RESTORE` in the firewall, then restored the configuration backup taken after the setup wizard (System > Configuration > Backups > Restore, area All). The restore completed and the firewall came back up. Result: **passed**. Backup file kept outside the repo.
+Remaining for the Phase 1 completion rule: monitoring check, which is added in Phase 6 when Zabbix is deployed.
