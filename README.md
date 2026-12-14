@@ -26,7 +26,7 @@ Four zones (Management, Servers, Clients, DMZ) behind one OPNsense firewall. Pha
 | 8 | Operations and portfolio | Not started |
 
 ## Skills demonstrated
-_Fill in as each phase completes. Only list what you built._
+
 
 ## Repo map
 - `standards/` naming, IP plan, policies
