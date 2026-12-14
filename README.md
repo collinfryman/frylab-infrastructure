@@ -14,7 +14,7 @@ _Diagram goes in `architecture/` once Phase 1 is done._
 | Phase | Topic | Status |
 |---|---|---|
 | 0 | Foundations | In progress |
-| 1 | Virtual datacenter and firewall | Not started |
+| 1 | Virtual datacenter and firewall | In progress |
 | 2 | Windows core (AD, DNS, DHCP, GPO, file server) | Not started |
 | 3 | Endpoints and patching | Not started |
 | 4 | Hybrid identity (Entra ID) | Not started |

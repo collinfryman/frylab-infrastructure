@@ -8,3 +8,5 @@ secrets/
 *.vhdx
 *.iso
 *.log
+*.img
+*.bz2
