@@ -26,11 +26,23 @@ Four zones (Management, Servers, Clients, DMZ) behind one OPNsense firewall. Pha
 | 8 | Operations and portfolio | Not started |
 
 ## Skills demonstrated
+Only items I built and documented in this repo are listed. Each links to its evidence.
 
+### Phase 1: virtual datacenter and firewall
+- **Virtualization (Hyper-V):** virtual switches (Private, Internal, NAT), VM creation and sizing, generation and boot-mode troubleshooting. See `sops/SOP-001-build-opn01-firewall.md`.
+- **Network segmentation:** four isolated zones (Management, Servers, Clients, DMZ) with a /24 address plan and a firewall between them. See `standards/naming-and-ip-plan.md` and `architecture/`.
+- **Firewall deployment (OPNsense):** installation, interface assignment by MAC address, per-zone gateways, WAN setup behind NAT. See `runbooks/opn01-firewall.md`.
+- **Backup and recovery:** configuration backup stored outside the repo, with a tested restore. See the build log for 2026-12-14.
+- **Troubleshooting:** kernel panic and boot-loop diagnosis, filesystem repair with `fsck`, installer media errors. See `build-log/` and the failure table in SOP-001.
+- **Change management and documentation:** SOPs, runbooks, change records, build logs and an incident report. See `changes/`, `incidents/` and `templates/`.
+- **Automation:** PowerShell scripts to start and stop the lab safely. See `scripts/`.
+- **Version control:** Git and GitHub workflow with secrets and installer images excluded by `.gitignore`.
+
+_Later phases add to this list as they are completed._
 
 ## Repo map
 - `standards/` naming, IP plan, policies
-- `architecture/` diagrams (draw.io source plus PNG)
+- `architecture/` diagrams (SVG or draw.io source, plus PNG screenshots)
 - `runbooks/` how to operate each service
 - `sops/` repeatable procedures
 - `changes/` one file per change
