@@ -6,9 +6,16 @@ so every VM is shut down cleanly and the main PC's RAM is free for other use.
 
 ## RAM discipline
 - Run only the VMs the current phase needs.
-- Domain controllers and file servers use Server Core where possible.
+- Domain controllers and file servers use Server Core where possible. Exception: `dc01` uses Desktop Experience so the first domain controller can be learned with every tool visible; `fs01` will use Server Core.
 - Enable Hyper-V Dynamic Memory on lab VMs.
 - Always-on services belong on the spare laptop (Proxmox), not the main PC.
+
+## Running the lab scripts
+- Open PowerShell **as Administrator** and change to the repo folder.
+- Windows blocks scripts by default. Allow them for that window only: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` (answer `Y`). It resets when the window closes.
+- Start: `.\scripts\start-lab.ps1 -Name opn01,dc01`. The `-Name` parameter is required and takes VM names.
+- Stop: `.\scripts\stop-lab.ps1`, then `Get-VM | Format-Table Name, State` and confirm every VM shows `Off`. (`Status` is a health check, not the power state.)
+- Open a VM console: `vmconnect.exe localhost <vmname>`.
 
 ## Production is off limits
 The live home servers are not part of the lab. Do not change them without a change record in `changes/`.

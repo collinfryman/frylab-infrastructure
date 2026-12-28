@@ -18,6 +18,13 @@ Lab ranges are separate from the home network on purpose. Do not put home addres
 - Use reservations, not hand-typed static addresses, except for domain controllers and the firewall.
 - Exception: the admin PC's Management adapter (`vEthernet (Management)`) uses static `10.10.10.2/24` with no gateway, because no DHCP server exists on that segment yet. Revisit in Phase 2.
 
+## Allocated addresses
+| Host | Segment | Address | Notes |
+|---|---|---|---|
+| opn01 | all zones | `.1` in every zone | Firewall and gateway |
+| Admin PC (`vEthernet (Management)`) | Management | 10.10.10.2/24 | Static, no gateway |
+| dc01 | Servers | 10.10.20.10/24 | Static (domain controller exception), DNS server for the domain |
+
 ## Hostnames
 Pattern: `<role><two-digit number>`, lowercase, no spaces.
 | Prefix | Role | Example |
