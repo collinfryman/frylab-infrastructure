@@ -9,6 +9,8 @@
 | Login | `root`; password is in the password manager |
 
 ## Interfaces
+In the web interface each interface has a description (Management, Servers, Clients, DMZ). OPNsense still uses the built-in names LAN, OPT1, OPT2 and OPT3 internally, shown in the Name column below.
+
 | Name | Device | Zone | Address |
 |---|---|---|---|
 | WAN | hn0 | Default Switch (outside) | DHCP, `172.x` |

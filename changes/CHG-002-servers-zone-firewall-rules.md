@@ -11,7 +11,7 @@ OPNsense blocks every zone that has no rules. `dc01` (Servers zone) needs the in
 
 ## Plan
 1. Firewall > Aliases > add `RFC1918_nets`: type Network(s), content `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, description "Private address ranges". Save and Apply.
-2. Firewall > Rules > select the Servers interface (OPT1) and add three rules in this order (direction `in`, other fields default):
+2. Firewall > Rules > select the Servers interface (internal name OPT1, description "Servers") and add three rules in this order (direction `in`, other fields default):
 
 | # | Action | Protocol | Source | Destination | Description |
 |---|---|---|---|---|---|

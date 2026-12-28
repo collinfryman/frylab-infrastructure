@@ -22,6 +22,7 @@ Build the first Windows Server (`dc01`), open the Servers zone on the firewall, 
 - `dcdiag /q` right after promotion failed Advertising and LocatorCheck ("not advertising as a time server"). The PDC emulator had no reliable time source. After `w32tm /config ... /reliable:yes` both passed.
 - `w32tm /query /status` still showed `VM IC Time Synchronization Provider` and Leap Indicator 3. The Hyper-V Time Synchronization integration service was competing with NTP. Disabled it on the host for `dc01`; Source then became `pool.ntp.org` with Leap Indicator 0.
 - `dcdiag` SystemLog and DFSREvent show old first-boot errors that stay red for 24 hours.
+- `stop-lab.ps1` failed to stop `dc01` ("The machine is locked and cannot be shut down without the force option", 0x800704F7) because programs were still open in its session, and then shut the firewall down anyway. Fix: `Stop-VM -Name "dc01" -Force` (an orderly guest shutdown, not a power-off). The script now stops non-firewall VMs with `-Force` and leaves the firewall running if any of them fails to stop.
 
 ## Result
 - `dc01` is a working domain controller for `corp.frylab.internal` (NetBIOS `FRYLAB`).

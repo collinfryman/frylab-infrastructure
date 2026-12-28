@@ -28,7 +28,7 @@ First domain controller and DNS server for `corp.frylab.internal` (NetBIOS `FRYL
 ## Start and stop
 - Start: `.\scripts\start-lab.ps1 -Name opn01,dc01` (firewall first). Scripts need `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` once per PowerShell window.
 - Console: `vmconnect.exe localhost dc01`.
-- Stop: `.\scripts\stop-lab.ps1` shuts guests down gracefully. Never use `Stop-VM -TurnOff` on this server; a hard power-off can damage the directory database.
+- Stop: `.\scripts\stop-lab.ps1` shuts the guest down with `Stop-VM -Force`, which closes open programs but still does an orderly Windows shutdown. Log off or close windows first if you can. Never use `Stop-VM -TurnOff` on this server; a hard power-off can damage the directory database.
 
 ## Health check
 1. `Get-Service NTDS, DNS, Netlogon, KDC` all `Running`.
