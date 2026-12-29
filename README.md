@@ -17,7 +17,7 @@ Four zones (Management, Servers, Clients, DMZ) behind one OPNsense firewall. Pha
 |---|---|---|
 | 0 | Foundations | In progress |
 | 1 | Virtual datacenter and firewall | Complete (restore tested); monitoring check comes in Phase 6 |
-| 2 | Windows core (AD, DNS, DHCP, GPO, file server) | In progress: `dc01`, Active Directory and DNS built and verified. DHCP, Group Policy, file server and backup restore test still to do |
+| 2 | Windows core (AD, DNS, DHCP, GPO, file server) | In progress: `dc01`, Active Directory, DNS and DHCP (with relay) built and verified. Group Policy, file server and backup restore test still to do |
 | 3 | Endpoints and patching | Not started |
 | 4 | Hybrid identity (Entra ID) | Not started |
 | 5 | Linux and automation | Not started |

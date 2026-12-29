@@ -40,5 +40,5 @@ Configuration backup taken after the change and stored outside the repo.
 
 ## Follow-up
 - **Known gap:** rule 3 allows every protocol to every public address. Tighten to the ports servers need (DNS, NTP, HTTPS for updates) in Phase 6.
-- **Needed in the DHCP session:** the DHCP relay replies from `dc01` go to a firewall address, which rule 2 would block. Add a pass rule for UDP 67 from Servers net to This Firewall above rule 2.
+- **Done 2026-12-29 in CHG-003 (limited to `dc01`).** Needed in the DHCP session: the DHCP relay replies from `dc01` go to a firewall address, which rule 2 would block. Add a pass rule for UDP 67 from Servers net to This Firewall above rule 2.
 - Documentation updated: yes (`runbooks/opn01-firewall.md`).

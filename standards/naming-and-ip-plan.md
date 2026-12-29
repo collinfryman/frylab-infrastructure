@@ -16,14 +16,15 @@ Lab ranges are separate from the home network on purpose. Do not put home addres
 - .20-.99 servers and static devices
 - .100-.199 DHCP pool (clients segment only)
 - Use reservations, not hand-typed static addresses, except for domain controllers and the firewall.
-- Exception: the admin PC's Management adapter (`vEthernet (Management)`) uses static `10.10.10.2/24` with no gateway, because no DHCP server exists on that segment yet. Revisit in Phase 2.
+- Exception: the admin PC's Management adapter (`vEthernet (Management)`) uses static `10.10.10.2/24` with no gateway, because DHCP serves the Clients segment only.
 
 ## Allocated addresses
 | Host | Segment | Address | Notes |
 |---|---|---|---|
 | opn01 | all zones | `.1` in every zone | Firewall and gateway |
 | Admin PC (`vEthernet (Management)`) | Management | 10.10.10.2/24 | Static, no gateway |
-| dc01 | Servers | 10.10.20.10/24 | Static (domain controller exception), DNS server for the domain |
+| dc01 | Servers | 10.10.20.10/24 | Static (domain controller exception), DNS server for the domain, DHCP server for Clients |
+| DHCP scope `Clients` | Clients | 10.10.30.100 to .199 | Served by `dc01` through the relay on `opn01` |
 
 ## Hostnames
 Pattern: `<role><two-digit number>`, lowercase, no spaces.
