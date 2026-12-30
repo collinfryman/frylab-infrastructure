@@ -12,7 +12,8 @@ so every VM is shut down cleanly and the main PC's RAM is free for other use.
 
 ## Running the lab scripts
 - Open PowerShell **as Administrator** and change to the repo folder.
-- Windows blocks scripts by default. Allow them for that window only: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` (answer `Y`). It resets when the window closes.
+- Windows blocks scripts by default. Allow local scripts once per user account: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned` (answer `Y`). Scripts marked as downloaded from the internet must still be signed. Check with `Get-ExecutionPolicy -List`.
+- To allow scripts in one window only, use `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`. It resets when the window closes, and it overrides the CurrentUser setting while the window is open.
 - Start: `.\scripts\start-lab.ps1 -Name opn01,dc01`. The `-Name` parameter is required and takes VM names.
 - Stop: `.\scripts\stop-lab.ps1`, then `Get-VM | Format-Table Name, State` and confirm every VM shows `Off`. (`Status` is a health check, not the power state.)
 - If a VM refuses to stop, the script leaves the firewall running and names the VM. Run `Stop-VM -Name <vm> -Force`, then `.\scripts\stop-lab.ps1` again.

@@ -46,6 +46,8 @@ Pattern: `<role><two-digit number>`, lowercase, no spaces.
 - `.internal` is reserved for private use, so it will never collide with a public domain.
 
 ## Accounts
+- Usernames are first initial plus last name, lowercase: `jsmith`. Sign-in name (UPN): `jsmith@frylab.internal`, using an added UPN suffix so staff do not type the full domain name.
+- Department groups are `GG-<Department>`: GG means global group, which holds people. Domain local groups that hold permissions use `DL-`.
 - Admin accounts are separate from daily accounts: `adm-<name>` for admin tasks.
 - No shared accounts. Service accounts are named `svc-<service>`.
 - Secrets live outside this repo.

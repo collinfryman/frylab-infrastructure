@@ -22,13 +22,15 @@ Give machines in the Clients zone automatic addresses from `dc01`, across the fi
 ## Result
 - The test VM received `10.10.30.100`, gateway `10.10.30.1`, DNS `10.10.20.10`, from DHCP server `10.10.20.10`.
 - `dc01` showed a matching active lease with the same MAC address, expiring 2027-01-06.
+- `dhcptest` and its lease were removed after the test. The remaining updates were installed and `dc01` was restarted.
+- The rewritten `stop-lab.ps1` from 2026-12-28 passed its first real test: `dc01` shut down first, then `opn01`, and it reported all lab VMs off.
 - NTDS, DNS, Netlogon, KDC and DHCPServer all running. Time source `pool.ntp.org`.
 
 ## Open items
 - At the next startup, check for event 1059 with no 1044 after it. If that happens, set DHCP to a delayed start.
 - Lease renewal through the new Clients rule is not tested on its own. Check it in Phase 3.
 - Clients need more firewall rules before a PC can join the domain.
-- The rewritten `stop-lab.ps1` from 2026-12-28 still needs its first real test.
+- Server Manager showed red Local Server and All Servers tiles at 17:41, before the last update restart. Check them at the next startup.
 
 ## Documentation produced
 - `sops/SOP-004-deploy-dhcp-with-relay.md`

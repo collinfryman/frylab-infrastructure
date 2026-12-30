@@ -117,7 +117,7 @@ Remove-DhcpServerv4Lease -IPAddress 10.10.30.100
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Client address starts with `169.254` | No DHCP answer came back | Check the relay status is green, the order of the Servers rules, and step 6 |
-| Newest event is `1059` | DHCP started before Active Directory was ready | `Restart-Service DHCPServer`, wait 20 seconds, check again |
+| Newest event is `1059` | DHCP started before Active Directory was ready | `Restart-Service DHCPServer`, wait 20 seconds, check again. If it returns after every restart: `sc.exe config DHCPServer start= delayed-auto` |
 | Newest event is `1046` | Server not authorized | Run `Add-DhcpServerInDC` from step 1 again |
 | Relay status is not green | Another service is using UDP 67 | Confirm Dnsmasq is disabled (step 3) |
 | Test VM shows `Start PXE over IPv4` | The DVD prompt timed out | `Stop-VM "dhcptest" -TurnOff`, start it again, click in the window, tap the spacebar |
