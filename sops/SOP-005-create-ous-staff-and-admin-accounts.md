@@ -87,7 +87,7 @@ Every sign-in name ends in `@frylab.internal`, and each group count matches the 
 ## If it fails
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| "A positional parameter cannot be found that accepts argument ..." | A dash is missing before a setting name | Compare with the command above; use Clipboard > Type clipboard text |
+| "A positional parameter cannot be found that accepts argument ..." | A dash is missing before a setting name | Compare with the command above, or paste it through `Enter-PSSession -VMName dc01` |
 | Script stops with "Cannot find an object" for an OU | Step 1 is incomplete, or a department is misspelled in the CSV | Fix it and run the script again |
 | "HR" is not found in the Select Groups box | The search matches the start of the name | Type `GG-` and click Check Names |
 | Access denied from an `adm-` account | PowerShell is not elevated | Reopen it with Run as administrator |

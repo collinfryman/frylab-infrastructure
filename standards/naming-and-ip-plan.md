@@ -15,7 +15,7 @@ Lab ranges are separate from the home network on purpose. Do not put home addres
 - .2-.19 network and infrastructure
 - .20-.99 servers and static devices
 - .100-.199 DHCP pool (clients segment only)
-- Use reservations, not hand-typed static addresses, except for domain controllers and the firewall.
+- Use reservations, not hand-typed static addresses, except for servers and the firewall. DHCP does not serve the Servers segment.
 - Exception: the admin PC's Management adapter (`vEthernet (Management)`) uses static `10.10.10.2/24` with no gateway, because DHCP serves the Clients segment only.
 
 ## Allocated addresses
@@ -24,6 +24,7 @@ Lab ranges are separate from the home network on purpose. Do not put home addres
 | opn01 | all zones | `.1` in every zone | Firewall and gateway |
 | Admin PC (`vEthernet (Management)`) | Management | 10.10.10.2/24 | Static, no gateway |
 | dc01 | Servers | 10.10.20.10/24 | Static (domain controller exception), DNS server for the domain, DHCP server for Clients |
+| fs01 | Servers | 10.10.20.20/24 | Static, file server |
 | DHCP scope `Clients` | Clients | 10.10.30.100 to .199 | Served by `dc01` through the relay on `opn01` |
 
 ## Hostnames
@@ -47,7 +48,7 @@ Pattern: `<role><two-digit number>`, lowercase, no spaces.
 
 ## Accounts
 - Usernames are first initial plus last name, lowercase: `jsmith`. Sign-in name (UPN): `jsmith@frylab.internal`, using an added UPN suffix so staff do not type the full domain name.
-- Department groups are `GG-<Department>`: GG means global group, which holds people. Domain local groups that hold permissions use `DL-`.
+- Department groups are `GG-<Department>`: GG means global group, which holds people. Domain local groups that hold permissions are `DL-<Resource>-RW` (read and write), and contain `GG-` groups.
 - Admin accounts are separate from daily accounts: `adm-<name>` for admin tasks.
 - No shared accounts. Service accounts are named `svc-<service>`.
 - Secrets live outside this repo.

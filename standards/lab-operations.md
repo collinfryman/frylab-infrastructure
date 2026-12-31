@@ -6,7 +6,7 @@ so every VM is shut down cleanly and the main PC's RAM is free for other use.
 
 ## RAM discipline
 - Run only the VMs the current phase needs.
-- Domain controllers and file servers use Server Core where possible. Exception: `dc01` uses Desktop Experience so the first domain controller can be learned with every tool visible; `fs01` will use Server Core.
+- Domain controllers and file servers use Server Core where possible. Exception: `dc01` uses Desktop Experience so the first domain controller can be learned with every tool visible; `fs01` uses Server Core.
 - Enable Hyper-V Dynamic Memory on lab VMs.
 - Always-on services belong on the spare laptop (Proxmox), not the main PC.
 
@@ -18,6 +18,7 @@ so every VM is shut down cleanly and the main PC's RAM is free for other use.
 - Stop: `.\scripts\stop-lab.ps1`, then `Get-VM | Format-Table Name, State` and confirm every VM shows `Off`. (`Status` is a health check, not the power state.)
 - If a VM refuses to stop, the script leaves the firewall running and names the VM. Run `Stop-VM -Name <vm> -Force`, then `.\scripts\stop-lab.ps1` again.
 - Open a VM console: `vmconnect.exe localhost <vmname>`.
+- PowerShell inside a VM, from the host: `Enter-PSSession -VMName <vmname> -Credential "FRYLAB\adm-<name>"`. Copy and paste work here even when they do not in the console window. Type `exit` to leave.
 
 ## Production is off limits
 The live home servers are not part of the lab. Do not change them without a change record in `changes/`.
